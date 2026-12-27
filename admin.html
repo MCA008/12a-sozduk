@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<title>Админ панель: 12-«А» сөздүгү</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+
+<header class="bar">
+  <div class="wrap">
+    <h1>Админ панель</h1>
+    <a class="btn" href="./">Сайтты ачуу</a>
+    <button class="btn" id="logout" type="button" hidden>Чыгуу</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="msg" role="status" hidden></p>
+
+  <form id="login" hidden>
+    <h2>Кирүү</h2>
+    <p>Сөз кошуу үчүн GitHub ачкычы (token) керек. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Ачкыч түзүү</a></p>
+    <ul>
+      <li>Repository access: Only select repositories, анан <b id="repo-name"></b></li>
+      <li>Repository permissions: Contents, Read and write</li>
+    </ul>
+    <label for="token">Ачкыч</label>
+    <input id="token" type="password" autocomplete="off" required>
+    <label class="check"><input id="remember" type="checkbox"> Бул браузерде эстеп кал (өз түзмөгүңдө гана)</label>
+    <button class="btn solid" type="submit">Кирүү</button>
+  </form>
+
+  <div id="panel" class="panel" hidden>
+    <form id="form">
+      <h2 id="form-title">Жаңы сөз</h2>
+      <label for="f-word">Сөз</label>
+      <input id="f-word" required maxlength="80">
+      <label for="f-mean">Мааниси</label>
+      <textarea id="f-mean" rows="2" required></textarea>
+      <label for="f-ex">Мисал (милдеттүү эмес)</label>
+      <textarea id="f-ex" rows="3" placeholder="— Тапшырманы жаздыңбы?&#10;— Азыр."></textarea>
+      <label for="f-pen">Кызыл калемдин тамашасы (милдеттүү эмес)</label>
+      <input id="f-pen">
+      <div class="pair">
+        <div><label for="f-pic">Эмодзи</label><input id="f-pic" placeholder="⏳"></div>
+        <div><label for="f-kind">Сөз түркүмү</label><input id="f-kind" placeholder="тактооч"></div>
+        <div><label for="f-by">Автору</label><input id="f-by" placeholder="Лакап аты"></div>
+      </div>
+      <div class="actions">
+        <button class="btn solid" id="save" type="submit">Сөздү сактоо</button>
+        <button class="btn" id="cancel" type="button" hidden>Жокко чыгаруу</button>
+      </div>
+    </form>
+
+    <section>
+      <h2 id="total"></h2>
+      <ul id="words"></ul>
+      <button class="btn" id="drop-samples" type="button">Үлгү сөздөрдү өчүрүү</button>
+    </section>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="sozdor.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
